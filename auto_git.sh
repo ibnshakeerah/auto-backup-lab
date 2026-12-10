@@ -22,6 +22,13 @@ do
 
     git commit -m "$COMMIT_MSG"
 
+    if git push; then
+       echo "Backup successfully pushed to GitHub!"
+
+    else
+       echo "Push failed. Check your connection."
+    fi
+
  else
 
     echo "No changes detected..."
