@@ -1,5 +1,7 @@
 #!/bin/bash
 
+LOG_FILE="$HOME/Desktop/backup.log"
+
 WATCH_DIR="$HOME/Desktop/auto-backup-lab"
 
 
@@ -16,18 +18,43 @@ do
 
     echo "Changes detected!"
 
+    CHANGED_FILES=$(git status --short)
+
     git add -A
 
     COMMIT_MSG="Auto-backup: $(date '+%Y-%m-%d %H:%M:%S')"
 
     git commit -m "$COMMIT_MSG"
 
+    
     if git push; then
+
        echo "Backup successfully pushed to GitHub!"
 
+       {
+          echo "--------------------------------"
+          echo "Backup Date: $(date '+%Y-%m-%d %H:%M:%S')"
+          echo "Changed Files:"
+          echo "$CHANGED_FILES"
+          echo "Status: SUCCESS"
+          echo
+        } >> "$LOG_FILE"
+
     else
-       echo "Push failed. Check your connection."
+
+        echo "Push failed. Check your connection."
+
+       {
+          echo "Backup Date: $(date '+%Y-%m-%d %H:%M:%S')"
+          echo "Changed Files:"
+          echo "$CHANGED_FILES"
+          echo "Status: FAILED"
+          echo
+        } >> "$LOG_FILE"
+
     fi
+
+    
 
  else
 
